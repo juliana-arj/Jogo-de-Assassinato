@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <style>
+        .fundo {
+            background-image: url(./fundo3.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+            padding-top: 1%;
+            position: relative;
+        }
+
+        body {
+            background-color: #e2cda5;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .titulo {
+            background-color: #540808;
+            color: rgba(255, 255, 255, 0.769);
+            margin: 1%;
+            font-family: 'Courier New', Courier, monospace;
+            border-radius: 10px;
+        }
+
+        .form-select {
+            background-color: #540808;
+            color: rgba(255, 255, 255, 0.621);
+        }
+
+        .conteudo {
+            position: absolute;
+            top: 11%;
+            left: 25%;
+            background-color: #ebd7b2;
+            width: 50%;
+            border-radius: 10px;
+            padding: 1%;
+            z-index: 5;
+        }
+
+        .conteudo2 {
+            position: absolute;
+            top: 11%;
+            left: 25%;
+            background-color: #500c0cca;
+            width: 50%;
+            border-radius: 10px;
+            padding: 1%;
+            z-index: 5;
+            color: rgba(255, 255, 255, 0.756);
+        }
+
+        .conteudo3 {
+            height: 400px;
+            overflow: hidden;
+            overflow-y: scroll;
+            position: absolute;
+            top: 11%;
+            left: 25%;
+            background-color: #500c0cca;
+            width: 50%;
+            border-radius: 10px;
+            padding: 1%;
+            z-index: 5;
+            color: rgba(255, 255, 255, 0.756);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        h2 {
+            text-align: center;
+            color: rgba(23, 23, 23, 0.892);
+        }
+
+        h3 {
+            text-align: center;
+            color: white;
+        }
+
+        .x {
+            margin-top: 10%;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="fundo"></div>
+    <div class="fundo container-fluid">
+
+        <div id="vazio"></div>
+        <div class="text-center titulo">
+            <h1 style="padding: 0.5%;">Encontre o Assassino</h1>
+        </div>
+        <div class="text-center" style="width: 100%; display: flex; justify-content: center; align-items: center;">
+            <div
+                style="width: 90%; background-color: #5a0e0ede;color: rgba(255, 255, 255, 0.826); border-radius: 10px; padding: 1%;">
+                <p>No Condomínio Aurora, o zelador foi encontrado morto no porão na manhã de domingo. A
+                    perícia indica que ele foi morto por perfuração com um objeto fino e metálico. A porta do porão
+                    estava
+                    trancada, mas não foi arrombada. Cinco moradores estavam no prédio no horário do crime. Agora, você
+                    precisa resolver o caso.</p>
+            </div>
+        </div>
+        <div class=" d-flex" style="padding-top: 10%;">
+            <div>
+                <img onmouseover="descricao(1)" onmouseout="excluir()" src="./pessoas/1.png" style="width: 100%;">
+            </div>
+            <div>
+                <img onmouseover="descricao(2)" onmouseout="excluir()" src="./pessoas/2.png" style="width: 100%;">
+            </div>
+            <div>
+                <img onmouseover="descricao(3)" onmouseout="excluir()" src="./pessoas/3.png" style="width: 100%;">
+            </div>
+            <div>
+                <img onmouseover="descricao(4)" onmouseout="excluir()" src="./pessoas/4.png" style="width: 100%;">
+            </div>
+            <div>
+                <img onmouseover="descricao(5)" onmouseout="excluir()" src="./pessoas/5.png" style="width: 100%;">
+            </div>
+        </div>
+        <div style="width: 100%; display: flex; justify-content: center; align-items: center;" class="text-center">
+            <form action="" class="d-flex" style="width: 60%;">
+                <select id="escolha" class="form-select" aria-label="Default select example">
+                    <option selected>Escolha o culpado</option>
+                    <option value="1">Laura – A Programadora Java</option>
+                    <option value="2">Dra. Cecília – A Cirurgiã</option>
+                    <option value="3">Seu Jorge – O Jardineiro</option>
+                    <option value="4">Professor Renato – O Acadêmico</option>
+                    <option value="5">Val – A Encanadora</option>
+                </select>
+                <div style="width: 1%;"></div>
+                <button type="submit" id="enviar" value="enviar" class="btn btn-outline-light">Enviar</button>
+            </form>
+        </div><br>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
+        crossorigin="anonymous"></script>
+    <script>
+        const btn = document.querySelector("#enviar")
+
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            const escolha = document.querySelector("#escolha");
+            const num = escolha.value;
+            let conteudo = "";
+            let conteudo2 = "";
+
+            switch (num) {
+                case "1":
+                    conteudo2 = "<h1 style='background-color: black; border-radius: 10px;'><strong>Acertou, é o assassino</strong></h1>";
+                    conteudo2 += "<br><h3><strong>Descubra a Motivação de Laura</strong></h3>";
+                    conteudo2 += "<br><p><strong>🧍‍♀️ QUEM É LAURA? </strong><br>Laura é uma programadora freelancer, recém-mudada para o Condomínio Aurora. Discreta e reclusa, passa a maior parte do tempo em seu apartamento trabalhando em projetos de segurança digital para empresas. Ela é obsessiva com privacidade e tem histórico de ativismo online contra abusos digitais.</p>";
+                    conteudo2 += "<p>Desde sua chegada, percebeu que havia falhas graves no sistema de rede e segurança do prédio, incluindo uma rede Wi-Fi aberta da administração com portas vulneráveis. Curiosa (e desconfiada), Laura decidiu investigar — discretamente.</p>";
+                    conteudo2 += "<br><p><strong>🔎 O QUE ELA DESCOBRIU? </strong><br>Usando um sniffer de rede e técnicas simples de engenharia reversa, Laura percebeu algo muito preocupante:</p>";
+                    conteudo2 += "<p>1. O zelador Cláudio tinha acesso privilegiado ao sistema de segurança, incluindo câmeras e logs dos moradores; <br>2. Ele havia instalado (com ajuda de um técnico externo) um software espião no servidor de administração, que gravava padrões de uso da internet, acessos a portas digitais e arquivos pessoais de dispositivos conectados à rede comum do prédio; <br>3. Ela descobriu prints de tela, fotos de câmeras internas e pastas com nomes de moradores, inclusive dela, armazenadas clandestinamente no notebook do zelador.</p>";
+                    conteudo2 += "<br><p><strong>💣 A TENSÃO CRESCE</strong> <br>Laura tentou agir discretamente:</p>";
+                    conteudo2 += "<p>1. Configurou firewalls pessoais; <br>2. Escreveu um relatório técnico anônimo para alertar o síndico e a administração.</p>";
+                    conteudo2 += "<p>No entanto, Cláudio percebeu que alguém o estava rastreando. Em vez de recuar, ele confrontou Laura discretamente no hall:</p>";
+                    conteudo2 += "<p><strong>“Eu sei que você fuçou onde não devia. Isso é invasão de sistema, sabia? Pode dar cadeia... Eu te denuncio, e sua carreira acaba.”</strong></p>";
+                    conteudo2 += "<p>Ele ameaçou expor Laura como a invasora, invertendo os fatos. Sabia que, se ela fosse acusada, seria difícil para ela se defender — especialmente sendo nova no prédio, sem aliados, e com um histórico profissional em segurança digital que poderia ser facilmente distorcido contra ela.</p>";
+                    conteudo2 += "<p>Laura sabia que Cláudio não ia parar. Ele tinha tudo: o controle da rede, a confiança da administração e o histórico de manipular informações.</p>";
+                    conteudo2 += "<br><p><strong>⚠️ A DECISÃO FATAL</strong> <br>Na noite do crime, Laura:</p>";
+                    conteudo2 += "<p>1. Invadiu o sistema do prédio para desativar as câmeras do corredor do subsolo; <br>2. Vestiu um macacão de manutenção deixado por Val (a encanadora), para parecer uma funcionária comum; <br>3. Foi até o depósito onde Cláudio fazia manutenção do sistema, com o pretexto de “resolver o problema da rede”; <br>4. Ao confrontá-lo, exigiu que ele deletasse tudo. Ele riu. Disse que já havia feito backups e que, se ela não recuasse, iria à polícia; <br>5. Houve luta. Laura tentou pegar o notebook. Cláudio avançou. Em meio ao confronto, ela pegou uma ferramenta (uma chave Torx usada em computadores) e o golpeou.</p>";
+                    conteudo2 += "<p>Foi instintivo. Rápido. Mas letal.</p>";
+                    conteudo2 += "<br><p><strong>💻 O ERRO QUE ENTREGOU LAURA</strong> <br>Após o assassinato, Laura tentou apagar rastros:</p>";
+                    conteudo2 += "<p>1. Limpou os acessos remotos. <br>2. Desativou seu código de invasão; <br>3. Jogou fora anotações com o código do script que havia criado.</p>";
+                    conteudo2 += "<p><strong>Mas cometeu dois erros:</strong></p>";
+                    conteudo2 += "<p>1. Deixou um pendrive conectado ao notebook de Cláudio com um fragmento de código malicioso — assinado com seu pseudônimo de GitHub; <br>2. Uma pegada pequena e seca (de seu tênis) ficou marcada no chão do porão, diferente das botas dos funcionários.</p>";
+                    conteudo2 += "<br><p><strong>✅ CONCLUSÃO</strong> <br>Laura matou o zelador não por maldade, mas por autodefesa digital e psicológica. Enfrentava uma figura autoritária que abusava da privacidade alheia. Viu-se encurralada por um homem com poder e impunidade. Para ela, o crime foi uma resposta desesperada — mas calculada.</p>";
+                    conteudo2 += "<p><strong></strong></p>";
+                    break;
+                case "2":
+                    conteudo = "<h1><strong>Errou, não é o assassino</strong></h1>";
+                    break; conteudo2 += "<p><strong></strong></p>";
+                case "3":
+                    conteudo = "<h1><strong>Errou, não é o assassino</strong></h1>";
+                    break;
+                case "4":
+                    conteudo = "<h1><strong>Errou, não é o assassino</strong></h1>";
+                    break;
+                case "5":
+                    conteudo = "<h1><strong>Errou, não é o assassino</strong></h1>";
+                    break;
+                default:
+                    console.log("sla")
+                    break;
+            }
+            if (num == 1) {
+                conteudo2 += "<div id='x' class='x text-center' type='button'>CONCLUIR</div>";
+                document.getElementById("vazio").innerHTML = '<div class="conteudo3">' + conteudo2 + '</div>';
+            } else {
+                conteudo += "<div id='x' class='x text-center' type='button'>CONCLUIR</div>";
+                document.getElementById("vazio").innerHTML = '<div class="conteudo2">' + conteudo + '</div>';
+            }
+
+            fundo.style.position = "absolute";
+            fundo.style.zIndex = "4";
+            fundo.style.width = "100%";
+            fundo.style.height = "1060px";
+            fundo.style.backgroundColor = "rgba(0, 0, 0, 0.875)";
+
+            const x = document.getElementById('x');
+            if (x) x.addEventListener('click', removerInfo);//fazer o botao de fechar funcionar
+        })
+        function removerInfo() {
+            document.getElementById("vazio").innerHTML = '';
+            const fundo = document.getElementById('fundo'); //chamou a div fundo de la de cima
+            if (fundo) {
+                fundo.innerHTML = ""; // falou que nn vai ter mais nada dentro do fundo, uma div la em cima
+                fundo.style.backgroundColor = "transparent";
+                fundo.style.height = "0px";
+            }
+        }
+
+        function descricao(a) {
+            let conteudo = "";
+            switch (a) {
+                case 1:
+                    conteudo = "<h2><strong>Laura – Programadora Java</strong></h2>";
+                    conteudo += "<p><strong>Idade:</strong> 29 anos</p>";
+                    conteudo += "<p><strong>Personalidade:</strong> Introvertida, observadora, inteligente. Tende a ser sarcástica, com um senso de humor peculiar.</p>";
+                    conteudo += "<p>1. Alega estar trabalhando em um bug complexo durante a noite; <br>2. Disse que “ficou presa em um loop infinito” e perdeu a noção do tempo; <br>3. Afirma que não conhece bem o prédio, pois se mudou há apenas dois meses.</p>";
+                    conteudo += "<p></p>";
+                    break;
+                case 2:
+                    conteudo = "<h2><strong>Dra. Cecília – Cirurgiã</strong></h2>";
+                    conteudo += "<p><strong>Idade:</strong> 43 anos</p>";
+                    conteudo += "<p><strong>Personalidade:</strong> Fria, metódica e muito focada. Gosta de manter o controle da situação.</p>";
+                    conteudo += "<p>1. Disse que saiu do hospital às 20h e foi direto para casa; <br>2. Admitiu que tem bisturis em casa, mas “trancados numa caixa de instrumentos”; <br>3. Não gosta do zelador, pois ele reclamava do lixo que ela deixava no corredor.</p >";
+                    break;
+                case 3:
+                    conteudo = "<h2><strong>Seu Jorge – Jardineiro</strong></h2>";
+                    conteudo += "<p><strong>Idade:</strong> 58 anos</p>";
+                    conteudo += "<p><strong>Personalidade:</strong> Simples, honesto, fala devagar e com sotaque interiorano.</p>";
+                    conteudo += "<p>1. Foi ao prédio à noite “buscar ferramentas que esqueceu”; <br>2. Disse que nunca desce ao porão, pois tem “medo de rato”; <br>3. Estava com as botas sujas de barro.</p>";
+                    break;
+                case 4:
+                    conteudo = "<h2><strong>Profº Renato – Acadêmico</strong></h2>";
+                    conteudo += "<p><strong>Idade:</strong> 51 anos</p>";
+                    conteudo += "<p><strong>Personalidade:</strong> Distraído, gentil, vive no mundo das ideias. Fala com palavras difíceis.</p>";
+                    conteudo += "<p>1. Afirma estar corrigindo provas; <br>2. Entregou uma prova corrigida por e-mail às 21h08; <br>3. Costuma ficar tão focado que não percebe o que ocorre ao redor.</p></p>";
+                    break;
+                case 5:
+                    conteudo = "<h2><strong>Val – A Encanadora</h2></strong>";
+                    conteudo += "<p><strong>Idade:</strong> 34 anos</p>";
+                    conteudo += "<p><strong>Personalidade:</strong> Direta, prática, sem paciência para enrolação.</p>";
+                    conteudo += "<p>1. Resolveu um vazamento no 4º andar no sábado à noite; <br>2. Confirmou que foi ao porão pegar peças de reposição que deixa guardadas lá; <br>3. Disse que achou estranho a luz do porão já estar acesa.</p>";
+                    break;
+                default:
+                    break;
+            }
+            document.getElementById("vazio").innerHTML = '<div class="conteudo">' + conteudo + '</div>';
+        }
+        function excluir() {
+            document.getElementById("vazio").innerHTML = '';
+        }
+    </script>
+</body>
+
+</html>
